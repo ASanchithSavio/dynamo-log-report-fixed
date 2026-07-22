@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an HTTP access log into a JSON summary report containing request metrics and top path."
+
+[metadata]
+category = "software_engineering"
+subcategory = "log_parsing"
+task_objective = ["parse_access_logs_and_generate_summary_report"]
+artifact_type = ["json_report"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Requires parsing an HTTP access log, calculating total/successful/error request metrics, identifying the top path, and saving the result as a structured JSON object."
+solution_explanation = "A Python script reads /app/access.log, parses lines for HTTP status codes and paths, aggregates counts, and writes JSON to /app/report.json."
+verification_explanation = "pytest inspects /app/report.json to ensure it exists, is valid JSON, and contains accurate metric values matching ground truth from /app/access.log."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
